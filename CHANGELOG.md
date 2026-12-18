@@ -4,6 +4,8 @@ All notable changes to Kdl are recorded here, newest first.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-18
+
 ### Changes
 - `Import-Kdl` and `ConvertFrom-Kdl` emit one plain object per top-level node (`Name`, `Arguments`, `Properties`, `Children`, `Type`) with values as ordinary .NET types, instead of returning KdlSharp's `KdlDocument`. Your code no longer touches KdlSharp: `$Doc.Nodes | ... $_.Arguments[0].AsString()` becomes `Import-Kdl $Path | ... $_.Arguments[0]`.
 - `ConvertTo-Kdl` takes those objects, or any object or hashtable with a `Name`, instead of a `KdlDocument`.
