@@ -1,0 +1,8 @@
+# Restored by `just restore` (build/Restore-KdlSharp.ps1); not committed
+src/Kdl/lib/
+
+# Built by `just help-export`
+src/Kdl/en-US
+
+TestResults.xml
+SecurityResults.json

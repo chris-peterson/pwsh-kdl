@@ -1,0 +1,9 @@
+account "prod-admin" {
+    role "admin"
+    target-role "arn:aws:iam::111111111111:role/Admin"
+}
+account "dev-readonly" {
+    role "readonly"
+    target-role "arn:aws:iam::222222222222:role/ReadOnly"
+}
+region "us-west-2" default=#true
