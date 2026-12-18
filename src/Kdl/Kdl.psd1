@@ -1,5 +1,5 @@
 @{
-    ModuleVersion = '0.0.0'
+    ModuleVersion = '0.1.0'
 
     PrivateData = @{
         PSData = @{
@@ -18,7 +18,8 @@
             )
             ReleaseNotes =
 @'
-Not yet released; the release job writes CHANGELOG.md's notes here.
+### Features
+- `Import-Kdl`, `ConvertFrom-Kdl`, and `ConvertTo-Kdl` read and write [KDL](https://kdl.dev/) documents through [KdlSharp](https://github.com/AndreyAkinshin/KdlSharp) 1.1.0.
 '@
         }
     }
