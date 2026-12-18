@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Types>
+  <Type>
+    <Name>Kdl.Node</Name>
+    <Members>
+      <ScriptMethod>
+        <Name>ToString</Name>
+        <Script>(@($this.Name) + @($this.Arguments | ForEach-Object { if ($null -eq $_) { '#null' } else { $_ } })) -join ' '</Script>
+      </ScriptMethod>
+    </Members>
+  </Type>
+</Types>

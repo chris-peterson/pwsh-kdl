@@ -13,39 +13,53 @@ title: ConvertTo-Kdl
 
 ## SYNOPSIS
 
-Writes a KdlDocument back out as KDL text.
+Formats node objects as KDL text.
 
 ## SYNTAX
 
 ### __AllParameterSets
 
 ```
-ConvertTo-Kdl [-InputObject] <KdlDocument> [-Version <string>] [<CommonParameters>]
+ConvertTo-Kdl [-InputObject] <Object[]> [-Version <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
 
 ## DESCRIPTION
 
-Formats a KdlSharp.KdlDocument, such as one from Import-Kdl or ConvertFrom-Kdl,
-as a KDL string.
+Collects every object from the pipeline into one KDL document and returns it as a string. Takes the objects Import-Kdl and ConvertFrom-Kdl emit, or any object or hashtable with a Name and, optionally, Arguments, Properties, Children, and Type.
 
 ## EXAMPLES
 
-### EXAMPLE 1
+### Example 1: Round-trip a file
 
+```powershell
 Import-Kdl ./accounts.kdl | ConvertTo-Kdl
+```
 
-Round-trips a file through the parser and formatter.
+### Example 2: Build a document by hand
+
+```powershell
+[pscustomobject]@{
+    Name       = 'server'
+    Arguments  = 'web'
+    Properties = [ordered]@{ port = 8080; tls = $true }
+    Children   = @{ Name = 'db'; Arguments = 'postgres' }
+} | ConvertTo-Kdl
+
+# server "web" port=8080 tls=#true {
+#     db "postgres"
+# }
+```
 
 ## PARAMETERS
 
 ### -InputObject
 
-The document to format.
+The nodes to write. Each needs a Name; Arguments, Properties (a hashtable or object), Children, and Type are optional.
 
 ```yaml
-Type: KdlSharp.KdlDocument
+Type: System.Object[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -63,8 +77,7 @@ HelpMessage: ''
 
 ### -Version
 
-The KDL version to write.
-V2, the default, writes #true, #false, and #null.
+The KDL version to write. V2, the default, writes #true, #false, and #null; V1 writes true, false, and null.
 
 ```yaml
 Type: System.String
@@ -92,19 +105,22 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### KdlSharp.KdlDocument
+### System.Object[]
 
-A document from Import-Kdl or ConvertFrom-Kdl.
+Node objects or hashtables.
 
 ## OUTPUTS
 
 ### System.String
 
-The document as KDL text.
+The whole document as KDL text.
 
 ## NOTES
 
+Each node is a plain object with Name, Arguments, Properties, Children, and Type. See https://chris-peterson.github.io/pwsh-kdl/#/?id=nodes for how KDL values map to PowerShell types.
+
 ## RELATED LINKS
 
-- [Import-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/Import-Kdl)
+- [Export-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/Export-Kdl)
 - [ConvertFrom-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/ConvertFrom-Kdl)
+- [KDL specification](https://kdl.dev/)

@@ -13,7 +13,7 @@ title: Import-Kdl
 
 ## SYNOPSIS
 
-Reads a KDL file into a KdlDocument.
+Reads a KDL file into one object per top-level node.
 
 ## SYNTAX
 
@@ -27,23 +27,28 @@ Import-Kdl [-Path] <string> [-Version <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Parses each file named and returns one KdlSharp.KdlDocument per file.
-Accepts
-files piped from Get-ChildItem.
+Parses each file named and emits a plain object for each top-level node, the way Import-Csv emits one object per row. Accepts files piped from Get-ChildItem.
 
 ## EXAMPLES
 
-### EXAMPLE 1
+### Example 1: List the accounts in a file
 
-(Import-Kdl ./accounts.kdl).Nodes | Where-Object Name -eq 'account' | ForEach-Object { $_.Arguments[0].AsString() }
+```powershell
+Import-Kdl ./accounts.kdl | Where-Object Name -eq 'account' | ForEach-Object { $_.Arguments[0] }
+```
 
-Lists the name of every account in the file.
+### Example 2: Read a child node's value
 
-### EXAMPLE 2
+```powershell
+$Account = Import-Kdl ./accounts.kdl | Select-Object -First 1
+($Account.Children | Where-Object Name -eq 'role').Arguments[0]
+```
 
+### Example 3: Parse every KDL file in a folder
+
+```powershell
 Get-ChildItem *.kdl | Import-Kdl
-
-Parses every KDL file in the current directory.
+```
 
 ## PARAMETERS
 
@@ -71,8 +76,7 @@ HelpMessage: ''
 
 ### -Version
 
-The KDL version to parse as.
-Auto, the default, accepts either.
+The KDL version to parse as. Auto, the default, accepts either.
 
 ```yaml
 Type: System.String
@@ -106,14 +110,16 @@ A file path, or a file from Get-ChildItem.
 
 ## OUTPUTS
 
-### KdlSharp.KdlDocument
+### Kdl.Node
 
-One parsed document per file. Walk `.Nodes`; each node has `.Name`, `.Arguments`, `.Properties`, and `.Children`.
+One object per top-level node, across all files read.
 
 ## NOTES
 
+Each node is a plain object with Name, Arguments, Properties, Children, and Type. See https://chris-peterson.github.io/pwsh-kdl/#/?id=nodes for how KDL values map to PowerShell types.
+
 ## RELATED LINKS
 
+- [Export-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/Export-Kdl)
 - [ConvertFrom-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/ConvertFrom-Kdl)
-- [ConvertTo-Kdl](https://chris-peterson.github.io/pwsh-kdl/#/Kdl/ConvertTo-Kdl)
 - [KDL specification](https://kdl.dev/)

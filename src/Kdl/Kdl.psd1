@@ -35,9 +35,12 @@
     CompatiblePSEditions = @('Core')
 
     RootModule = 'Kdl.psm1'
+    TypesToProcess = @('Types.ps1xml')
+    FormatsToProcess = @('Formats.ps1xml')
     FunctionsToExport = @(
         'ConvertFrom-Kdl'
         'ConvertTo-Kdl'
+        'Export-Kdl'
         'Import-Kdl'
     )
     AliasesToExport = @()

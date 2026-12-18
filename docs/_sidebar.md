@@ -6,6 +6,7 @@
 * Cmdlets
   * [ConvertFrom-Kdl](Kdl/ConvertFrom-Kdl.md)
   * [ConvertTo-Kdl](Kdl/ConvertTo-Kdl.md)
+  * [Export-Kdl](Kdl/Export-Kdl.md)
   * [Import-Kdl](Kdl/Import-Kdl.md)
 
 ---

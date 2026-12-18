@@ -13,7 +13,7 @@ title: ConvertFrom-Kdl
 
 ## SYNOPSIS
 
-Parses KDL text into a KdlDocument.
+Parses KDL text into one object per top-level node.
 
 ## SYNTAX
 
@@ -27,31 +27,28 @@ ConvertFrom-Kdl [-InputObject] <string> [-Version <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Takes KDL text as a string, or as lines from the pipeline (such as Get-Content
-without -Raw), and returns a KdlSharp.KdlDocument.
-Walk its Nodes; each node
-has a Name, Arguments, Properties, and Children.
+Takes KDL text as a string, or as lines from the pipeline (such as Get-Content without -Raw), and emits a plain object for each top-level node. Children are nested objects of the same shape.
 
 ## EXAMPLES
 
-### EXAMPLE 1
+### Example 1: Read a node's properties
 
-'server host="localhost" port=8080' | ConvertFrom-Kdl
+```powershell
+$Server = 'server host="localhost" port=8080' | ConvertFrom-Kdl
+$Server.Properties.port   # 8080
+```
 
-Parses a one-node document.
+### Example 2: Filter a file by node name
 
-### EXAMPLE 2
-
-(Get-Content -Raw ./accounts.kdl | ConvertFrom-Kdl).Nodes | Where-Object Name -eq 'account'
-
-Lists the account nodes of a file.
+```powershell
+Get-Content ./accounts.kdl | ConvertFrom-Kdl | Where-Object Name -eq 'account'
+```
 
 ## PARAMETERS
 
 ### -InputObject
 
-The KDL text.
-Lines piped in one at a time are joined before parsing.
+The KDL text. Lines piped in one at a time are joined before parsing.
 
 ```yaml
 Type: System.String
@@ -72,8 +69,7 @@ HelpMessage: ''
 
 ### -Version
 
-The KDL version to parse as.
-Auto, the default, accepts either.
+The KDL version to parse as. Auto, the default, accepts either.
 
 ```yaml
 Type: System.String
@@ -107,11 +103,13 @@ KDL text, as one string or as lines piped in one at a time.
 
 ## OUTPUTS
 
-### KdlSharp.KdlDocument
+### Kdl.Node
 
-The parsed document. Walk `.Nodes`; each node has `.Name`, `.Arguments`, `.Properties`, and `.Children`.
+One object per top-level node.
 
 ## NOTES
+
+Each node is a plain object with Name, Arguments, Properties, Children, and Type. See https://chris-peterson.github.io/pwsh-kdl/#/?id=nodes for how KDL values map to PowerShell types.
 
 ## RELATED LINKS
 

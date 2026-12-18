@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>Kdl.Node</Name>
+      <ViewSelectedBy>
+        <TypeName>Kdl.Node</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Name</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Arguments</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Properties</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Children</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Name</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>$_.Arguments -join ' '</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>($_.Properties.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ' '</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>$_.Children.Name -join ', '</ScriptBlock></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>

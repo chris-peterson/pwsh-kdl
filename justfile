@@ -22,16 +22,19 @@ demo: restore
     $Path = './tests/fixtures/accounts.kdl'
     Write-Host "`n  The file:`n" -ForegroundColor Cyan
     Get-Content $Path | ForEach-Object { "    $_" }
-    Write-Host "`n  Import-Kdl turns it into a KdlDocument; .Nodes holds the top-level nodes:`n" -ForegroundColor Cyan
-    Write-Host "    PS> (Import-Kdl $Path).Nodes.Name"
-    (Import-Kdl $Path).Nodes.Name | ForEach-Object { "    $_" }
-    Write-Host "`n  Each account's first argument is its name; its children carry the rest:`n" -ForegroundColor Cyan
-    Write-Host "    PS> (Import-Kdl $Path).Nodes | Where-Object Name -eq 'account' | ..."
-    (Import-Kdl $Path).Nodes | Where-Object Name -eq 'account' | ForEach-Object {
+    Write-Host "`n  Import-Kdl emits one plain object per top-level node:`n" -ForegroundColor Cyan
+    Write-Host "    PS> Import-Kdl $Path"
+    Import-Kdl $Path | Format-Table | Out-String | Write-Host
+    Write-Host "  Each account's first argument is its name; its children carry the rest:`n" -ForegroundColor Cyan
+    Write-Host "    PS> Import-Kdl $Path | Where-Object Name -eq 'account' | ..."
+    Import-Kdl $Path | Where-Object Name -eq 'account' | ForEach-Object {
         $Child = @{}
-        $_.Children | ForEach-Object { $Child[$_.Name] = $_.Arguments[0].AsString() }
-        [pscustomobject]@{ Account = $_.Arguments[0].AsString(); Role = $Child['role']; TargetRole = $Child['target-role'] }
+        $_.Children | ForEach-Object { $Child[$_.Name] = $_.Arguments[0] }
+        [pscustomobject]@{ Account = $_.Arguments[0]; Role = $Child['role']; TargetRole = $Child['target-role'] }
     } | Format-Table | Out-String | Write-Host
+    Write-Host "  And back out, from objects you build yourself:`n" -ForegroundColor Cyan
+    Write-Host "    PS> @{ Name = 'account'; Arguments = 'sandbox'; Children = @{ Name = 'role'; Arguments = 'admin' } } | ConvertTo-Kdl`n"
+    @{ Name = 'account'; Arguments = 'sandbox'; Children = @{ Name = 'role'; Arguments = 'admin' } } | ConvertTo-Kdl | ForEach-Object { $_ -split "`n" } | ForEach-Object { "    $_" }
     Write-Host "  Try it yourself:  just run" -ForegroundColor Cyan
 
 # Open pwsh with Kdl and its help loaded
